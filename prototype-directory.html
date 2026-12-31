@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>商城后台原型目录</title>
+    <script type="module" crossorigin src="/assets/prototypeDirectory-Bbi6r9xH.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="/assets/order-inspection-data-CCAGHrCT.js">
+    <link rel="stylesheet" crossorigin href="/assets/prototypeDirectory-CUmmI373.css">
+  </head>
+  <body>
+    <div class="directory-shell">
+      <aside class="directory">
+        <nav aria-label="原型目录">
+          <details class="directory-group" open>
+            <summary>
+              <img src="/assets/directory-merchant.png" alt="" />
+              <span>商家端</span>
+            </summary>
+            <a href="#create-product" aria-controls="create-product">新增商品</a>
+            <a href="#merchant-product-list" aria-controls="merchant-product-list">商品列表</a>
+            <a href="#merchant-home" aria-controls="merchant-home">首页</a>
+          </details>
+          <details class="directory-group" open>
+            <summary>
+              <img src="/assets/directory-platform.png" alt="" />
+              <span>平台</span>
+            </summary>
+            <a href="#merchant-review" aria-controls="merchant-review">商家审批</a>
+            <a href="#platform-complaints" aria-controls="platform-complaints">投诉建议</a>
+            <a href="#recall-management" aria-controls="recall-management">召回管理</a>
+            <a href="#shop-orders" aria-controls="shop-orders">商城订单</a>
+            <a href="#proxy-order" aria-controls="proxy-order">代客下单</a>
+            <a href="#order-inspection-records" aria-controls="order-inspection-records">订单巡检记录</a>
+            <a href="#product-inspection" aria-controls="product-inspection">商品巡检</a>
+            <a href="#product-list" aria-controls="product-list">商品列表</a>
+            <a href="#merchant-management" aria-controls="merchant-management">商家管理</a>
+            <a href="#platform-home" aria-controls="platform-home">首页</a>
+            <a href="#purchase-unit-inspection" aria-controls="purchase-unit-inspection">购货单位巡检</a>
+          </details>
+          <details class="directory-group" open>
+            <summary>
+              <img src="/assets/directory-platform.png" alt="" />
+              <span>医事通</span>
+            </summary>
+            <a href="#complaints" aria-controls="complaints">投诉建议</a>
+            <a href="#mobile-mall" aria-controls="mobile-mall">商城</a>
+            <a href="#mobile-product-detail" aria-controls="mobile-product-detail">商品详情</a>
+            <a href="#mobile-cart" aria-controls="mobile-cart">购物车</a>
+            <a href="#mobile-qualifications" aria-controls="mobile-qualifications">我的资质</a>
+            <a href="#supplier-entry" aria-controls="supplier-entry">供应商入驻</a>
+          </details>
+        </nav>
+      </aside>
+      <main class="directory-content" aria-label="原型页面">
+        <iframe id="create-product" title="商家端-新增商品" data-source="./index.html" hidden></iframe>
+        <iframe id="merchant-product-list" title="商家端-商品列表" data-source="./merchant-product-list.html" hidden></iframe>
+        <iframe id="merchant-home" title="商家端-首页" data-source="./merchant-home.html" hidden></iframe>
+        <iframe id="merchant-review" title="平台-商家审核" data-source="./merchant-review.html" hidden></iframe>
+        <iframe id="merchant-management" title="商家管理" data-source="./merchant-management.html" hidden></iframe>
+        <iframe id="platform-home" title="平台-首页" data-source="./platform-home.html" hidden></iframe>
+        <iframe id="purchase-unit-inspection" title="购货单位巡检" data-source="./purchase-unit-inspection.html" hidden></iframe>
+        <iframe id="platform-complaints" title="平台-投诉建议" data-source="./platform-complaints.html" hidden></iframe>
+        <iframe id="recall-management" title="召回管理" data-source="./recall-management.html" hidden></iframe>
+        <iframe id="shop-orders" title="商城订单" data-source="./shop-orders.html" hidden></iframe>
+        <iframe id="proxy-order" title="代客下单" data-source="./proxy-order.html" hidden></iframe>
+        <iframe id="order-inspection-records" title="订单巡检记录" data-source="./order-inspection-records.html" hidden></iframe>
+        <iframe id="product-inspection" title="商品巡检" data-source="./product-inspection.html" hidden></iframe>
+        <iframe id="product-list" title="平台-商品列表" data-source="./product-list.html" hidden></iframe>
+        <iframe id="complaints" title="医事通-投诉建议" data-source="./complaints.html" hidden></iframe>
+        <iframe id="mobile-mall" title="医事通-商城" data-source="./mobile-mall.html" hidden></iframe>
+        <iframe id="mobile-product-detail" title="医事通-商品详情" data-source="./mobile-product-detail.html" hidden></iframe>
+        <iframe id="mobile-cart" title="医事通-购物车" data-source="./mobile-cart.html" hidden></iframe>
+        <iframe id="mobile-qualifications" title="医事通-我的资质" data-source="./mobile-qualifications.html" hidden></iframe>
+        <iframe id="supplier-entry" title="医事通-供应商入驻" data-source="./supplier-entry.html" hidden></iframe>
+      </main>
+      <aside class="prototype-notes" id="prototype-notes" aria-label="交互说明">
+        <header class="prototype-notes-header">
+          <div><h2>交互说明</h2><p>相较原始截图的后续补充</p></div>
+          <button type="button" id="prototype-notes-toggle" aria-controls="prototype-notes-content" aria-expanded="true">收起</button>
+        </header>
+        <div class="prototype-notes-content" id="prototype-notes-content"></div>
+      </aside>
+    </div>
+  </body>
+</html>

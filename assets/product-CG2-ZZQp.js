@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-B5Qt9EMX.js";import{c as o,j as t,R as r}from"./client-IsLpfBRF.js";import{A as e}from"./App-BZHVbd9J.js";/* empty css               */import"./controls-BOra99wp.js";o.createRoot(document.getElementById("root")).render(t.jsx(r.StrictMode,{children:t.jsx(e,{})}));

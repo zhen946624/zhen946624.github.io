@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>代客下单</title>
+    <link rel="stylesheet" href="/assets/styles-CIZvIkTi.css" />
+    <link rel="stylesheet" href="/assets/platform-BKfhfijf.css" />
+    <link rel="stylesheet" href="./proxy-order.css?v=65" />
+  </head>
+  <body>
+    <aside class="sidebar platform-nav">
+      <div class="branding"><img src="/assets/brand.png" alt="仲圣" /></div>
+      <div class="sidebar-heading">
+        <strong>系统后台</strong>
+        <button type="button" class="sidebar-toggle" id="sidebar-toggle" aria-label="收起侧栏" aria-expanded="true">
+          <img src="/assets/sidebar-toggle.png" alt="" />
+        </button>
+      </div>
+      <label class="menu-search">
+        <span class="magnifier" aria-hidden="true"></span>
+        <input id="menu-search" placeholder="请输入功能名称" aria-label="搜索功能" />
+      </label>
+      <nav class="nav" id="side-nav" aria-label="后台菜单"></nav>
+    </aside>
+    <div class="workspace platform-workspace">
+      <header class="header">
+        <div class="account">
+          <span class="account-avatar" aria-hidden="true"></span>
+          <span>ceshi</span>
+          <span class="account-caret" aria-hidden="true"></span>
+        </div>
+      </header>
+      <nav class="tabs" aria-label="页面标签">
+        <div class="tab"><button type="button" class="tab-title">首页</button></div>
+        <div class="tab"><button type="button" class="tab-title">控制台</button></div>
+        <div class="tab active" id="order-tab">
+          <button type="button" class="tab-title" aria-current="page"><i aria-hidden="true"></i>代客下单</button>
+          <button type="button" class="tab-close" id="tab-close" aria-label="关闭代客下单">×</button>
+        </div>
+        <div class="tab active" id="view-tab" hidden>
+          <button type="button" class="tab-title" aria-current="page"><i aria-hidden="true"></i>查看订单</button>
+          <button type="button" class="tab-close" id="view-tab-close" aria-label="关闭查看订单">×</button>
+        </div>
+        <div class="tab active" id="create-tab" hidden>
+          <button type="button" class="tab-title" aria-current="page"><i aria-hidden="true"></i>商品代课下单</button>
+          <button type="button" class="tab-close" id="create-tab-close" aria-label="关闭商品代课下单">×</button>
+        </div>
+      </nav>
+      <main class="proxy-page" id="proxy-page">
+        <div class="proxy-subtabs" role="tablist" aria-label="代客下单类型">
+          <button type="button" class="proxy-subtab active" data-kind="course" role="tab" aria-selected="true">线下课</button>
+          <button type="button" class="proxy-subtab" data-kind="hotel" role="tab" aria-selected="false">酒店</button>
+          <button type="button" class="proxy-subtab" data-kind="live" role="tab" aria-selected="false">直播</button>
+          <button type="button" class="proxy-subtab" data-kind="product" role="tab" aria-selected="false">商品</button>
+        </div>
+        <section class="proxy-card proxy-filters">
+          <div class="proxy-filter-row">
+            <label class="proxy-filter"><span>订单编号</span><input id="filter-id" class="control" placeholder="请输入" /></label>
+            <label class="proxy-filter"><span>联系方式</span><input id="filter-phone" class="control" placeholder="请输入" /></label>
+            <label class="proxy-filter"><span id="filter-course-label">线下课</span>
+              <span class="proxy-select" data-select="course">
+                <button type="button" class="control select-button placeholder" id="filter-course-btn"><span>请选择</span><i class="chevron"></i></button>
+                <ul class="select-options" hidden></ul>
+              </span>
+            </label>
+            <label class="proxy-filter"><span id="filter-period-label">课期</span>
+              <span class="proxy-select" data-select="period">
+                <button type="button" class="control select-button placeholder" id="filter-period-btn"><span>请选择</span><i class="chevron"></i></button>
+                <ul class="select-options" hidden></ul>
+              </span>
+            </label>
+            <label class="proxy-filter"><span>订单类型</span>
+              <span class="proxy-select" data-select="type">
+                <button type="button" class="control select-button placeholder" id="filter-type-btn"><span>请选择订单类型</span><i class="chevron"></i></button>
+                <ul class="select-options" hidden></ul>
+              </span>
+            </label>
+            <div class="proxy-filter-actions">
+              <button type="button" class="proxy-query" id="proxy-query">查询</button>
+              <button type="button" class="proxy-reset" id="proxy-reset">重置</button>
+            </div>
+          </div>
+          <div class="proxy-filter-row">
+            <label class="proxy-filter"><span>审核状态</span>
+              <span class="proxy-select" data-select="audit">
+                <button type="button" class="control select-button placeholder" id="filter-audit-btn"><span>请选择审核状态</span><i class="chevron"></i></button>
+                <ul class="select-options" hidden></ul>
+              </span>
+            </label>
+          </div>
+        </section>
+        <section class="proxy-card proxy-table-card">
+          <button type="button" class="proxy-new" id="proxy-new"><i>+</i>新建</button>
+          <div class="proxy-status-tabs" role="tablist" aria-label="订单状态">
+            <button type="button" class="proxy-status active" data-status="pending" role="tab" aria-selected="true">待支付</button>
+            <button type="button" class="proxy-status" data-status="done" role="tab" aria-selected="false">已完成</button>
+          </div>
+          <div class="proxy-table-wrap">
+            <table class="proxy-table" id="proxy-table">
+              <colgroup>
+                <col style="width:7.2%" />
+                <col style="width:8.4%" />
+                <col style="width:6.4%" />
+                <col style="width:7.6%" />
+                <col style="width:7.4%" />
+                <col style="width:5.6%" />
+                <col style="width:8.2%" />
+                <col style="width:5.8%" />
+                <col style="width:7.4%" />
+                <col style="width:7.4%" />
+                <col style="width:5.8%" />
+                <col style="width:6.6%" />
+                <col style="width:6.4%" />
+                <col style="width:9.8%" />
+              </colgroup>
+              <thead id="proxy-head">
+                <tr>
+                  <th>订单编号</th>
+                  <th>联系方式</th>
+                  <th>订单金额</th>
+                  <th>预计支付金额</th>
+                  <th id="col-course">线下课</th>
+                  <th id="col-course-person">线下课人员</th>
+                  <th id="col-period">课期</th>
+                  <th id="col-period-person">课期人员</th>
+                  <th>创建时间</th>
+                  <th>截止时间</th>
+                  <th>下单人</th>
+                  <th>订单类型</th>
+                  <th>审核信息</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="proxy-body"></tbody>
+            </table>
+          </div>
+          <div class="proxy-pager" id="proxy-pager"></div>
+        </section>
+      </main>
+      <main class="order-view" id="order-view" hidden></main>
+      <main class="proxy-create" id="proxy-create" hidden>
+        <div class="pc-breadcrumb">
+          <button type="button" class="back" id="create-back" aria-label="返回代客下单"><i class="chevron" aria-hidden="true"></i></button>
+          <span>商品代课下单</span>
+        </div>
+        <section class="pc-card" id="create-search-card" aria-label="购买人检索">
+          <label class="pc-phone">
+            <span><i>*</i>购买人手机号</span>
+            <input class="control" id="create-phone" placeholder="请输入" autocomplete="off" />
+          </label>
+          <button type="button" class="pc-search" id="create-search">检索</button>
+        </section>
+        <section class="pc-card pc-verified" id="create-verified" hidden aria-label="代课下单信息">
+          <div class="pc-row">
+            <label class="pc-phone">
+              <span><i>*</i>购买人手机号</span>
+              <input class="control" id="create-phone-verified" autocomplete="off" />
+            </label>
+            <button type="button" class="pc-research" id="create-research">重新检索</button>
+            <label class="pc-select">
+              <span>选择资质</span>
+              <select class="control" id="create-qualification">
+                <option value="">请选择</option>
+                <option>汉滨道贤堂中医诊所</option>
+                <option>芷江普济堂中医综合诊所</option>
+                <option>酿溪镇柏树社区刘次鹏卫生室</option>
+              </select>
+            </label>
+            <label class="pc-select">
+              <span><i>*</i>订单过期时间</span>
+              <span class="create-select">
+                <input type="hidden" id="create-expire" value="24小时" />
+                <button type="button" class="control select-button" data-create-select-btn aria-haspopup="listbox" aria-expanded="false">
+                  <span>24小时</span><i class="chevron" aria-hidden="true"></i>
+                </button>
+                <div class="select-options create-select-options" hidden role="listbox" aria-label="订单过期时间">
+                  <button type="button" role="option" data-create-option="12小时">12小时</button>
+                  <button type="button" role="option" data-create-option="24小时" aria-selected="true">24小时</button>
+                  <button type="button" role="option" data-create-option="48小时">48小时</button>
+                  <button type="button" role="option" data-create-option="72小时">72小时</button>
+                  <button type="button" role="option" data-create-option="96小时">96小时</button>
+                  <button type="button" role="option" data-create-option="120小时">120小时</button>
+                </div>
+              </span>
+            </label>
+            <label class="pc-select">
+              <span>下单类型</span>
+              <span class="create-select">
+                <input type="hidden" id="create-order-type" value="普通下单" />
+                <button type="button" class="control select-button" data-create-select-btn aria-haspopup="listbox" aria-expanded="false">
+                  <span>普通下单</span><i class="chevron" aria-hidden="true"></i>
+                </button>
+                <div class="select-options create-select-options" hidden role="listbox" aria-label="下单类型">
+                  <button type="button" role="option" data-create-option="普通下单" aria-selected="true">普通下单</button>
+                  <button type="button" role="option" data-create-option="对公转账">对公转账</button>
+                </div>
+              </span>
+            </label>
+          </div>
+          <div id="create-orders"></div>
+          <div class="create-grand-summary" id="create-grand-summary" hidden></div>
+          <div class="pc-submit-row">
+            <button type="button" class="pc-submit" id="create-submit">提交订单</button>
+          </div>
+        </section>
+      </main>
+      <main class="proxy-placeholder" id="proxy-placeholder" hidden>
+        <section class="proxy-card proxy-empty-page">
+          <h1 id="placeholder-title">首页</h1>
+          <p>该功能页面暂未接入本原型，请从左侧返回「代客下单」。</p>
+        </section>
+      </main>
+    </div>
+    <aside class="page-notes" id="page-notes" aria-label="交互说明">
+      <header class="page-notes-header">
+        <div>
+          <h2>交互说明</h2>
+          <p>按页面操作顺序说明</p>
+        </div>
+        <button type="button" id="page-notes-toggle" aria-controls="page-notes-content" aria-expanded="true">收起</button>
+      </header>
+      <div class="page-notes-content" id="page-notes-content">
+        <p class="page-notes-page">平台 · 代客下单</p>
+        <section>
+          <h3>进入页面</h3>
+          <ul>
+            <li>打开后默认停在「代客下单」。左侧「订单管理」展开，「代客下单」为当前菜单。顶部账号显示 ceshi。</li>
+            <li>顶部标签显示「首页」「控制台」「代客下单」。关闭「代客下单」标签后，页面回到首页占位，并提示该功能暂未接入本原型。</li>
+            <li>左侧点「首页」或其他尚未接入的菜单，也会进入占位页。再点「代客下单」回到订单列表。菜单分组可展开、收起，侧栏也可收起。搜索框输入功能名称后，只显示名称匹配的菜单。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>切换订单类型</h3>
+          <ul>
+            <li>列表上方有「线下课」「酒店」「直播」「商品」。默认选中「线下课」。切换后回到第 1 页，并按当前类型刷新列表。</li>
+            <li>「线下课」筛选项是线下课、课期。切到「酒店」后改为酒店、房型；切到「直播」后改为直播、场次；切到「商品」后改为商品、规格。</li>
+            <li>「酒店」「直播」当前没有订单，列表显示「暂无数据」。</li>
+            <li>「商品」列表字段为：序号、订单ID、用户ID、用户名称、联系电话、购货单位ID、购货单位名称、订单金额、优惠金额、应付金额、支付方式、流水号、采购顾问ID、订单状态、售后状态、退款金额、订单来源、订单备注、下单时间、完成时间、操作。表格可左右滚动，操作列固定在右侧。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>查询和重置</h3>
+          <ul>
+            <li>可按订单编号、联系方式筛选。订单编号和联系方式按包含关系匹配。</li>
+            <li>下拉项先选中，再点「查询」才会生效。只改输入框、不点「查询」，列表不变。</li>
+            <li>「重置」清空全部筛选，并回到第 1 页。</li>
+            <li>「待支付」「已完成」切换当前状态列表。切换后回到第 1 页。</li>
+            <li>列表每页 10 条。可点页码、上一页、下一页，也可在「前往」里输入页码后按回车。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>线下课列表操作</h3>
+          <ul>
+            <li>待支付且未过截止时间的订单显示「支付页」「详情」「删除」。已过截止时间的待支付订单不显示「支付页」。</li>
+            <li>点击人员姓名，弹出该人员姓名。</li>
+            <li>点击「详情」，弹出订单详情，包含订单编号、联系方式、金额、线下课、课期、创建时间、截止时间、下单人、订单类型和审核信息。</li>
+            <li>点击「支付页」，弹出支付链接。里面有订单金额、预计支付、有效期限、支付链接、复制和二维码。点「复制」后提示「复制成功」。</li>
+            <li>点击「删除」，先确认。取消或关闭后订单还在；确认后从列表移除，并提示「订单已删除」。</li>
+            <li>在「线下课」「酒店」「直播」点「新建」，弹出「新建代客下单」。联系方式和课期人员都要填写，否则提示「请填写联系方式和课期人员」。保存后生成一条待支付的线下课订单，并回到线下课待支付列表。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>商品列表操作</h3>
+          <ul>
+            <li>商品待支付订单的操作是「支付页」「详情」「删除」。已完成订单的操作是「详情」「删除」。「删除」显示为红色。只有支付方式为「对公转账」的已完成订单才显示「查看凭证」。</li>
+            <li>商品待支付列表第一行是订单 14283，流水号 2133128708868542464，采购顾问 309 : 韩颢庭。这一行的支付方式显示对公转账，订单状态显示待审核。这条订单仍在「待支付」列表中，操作仍是「支付页」「详情」「删除」。</li>
+            <li>同一待支付列表里的另一条商品订单，支付方式仍显示微信支付，订单状态仍显示待支付。</li>
+            <li>商品「详情」打开完整的查看订单页，不是弹框。待支付详情显示待支付状态；订单 14283 的详情顶部和商品信息里的状态都显示待审核。订单里有倒计时时，状态旁边会显示倒计时。待支付和待审核详情的电子发票未勾选，也没有「物流信息」。已完成详情显示已完成，电子发票已勾选，并有「物流信息」。</li>
+            <li>查看订单页可点「购货单位资质」「购货单位发票」「药检报告」「首营资料」「企业年报」。没有附件时，弹框提示暂无对应附件。点返回或关闭查看订单标签，回到刚才的商品列表。</li>
+            <li>「查看凭证」打开凭证弹框。点截图可放大预览，关闭预览后回到凭证弹框。</li>
+            <li>商品「支付页」的有效期限按该订单的截止时间显示，二维码说明为「仲圣平台商品专用」。点支付链接或二维码，打开「确定订单」。</li>
+            <li>「确定订单」点「确定」后进入支付方式页。点「对公转账」打开「对公转账」上传凭证页。上传页点返回，回到待支付订单页。点「提交凭证」也可打开上传页。上传转账截图后可提交。</li>
+            <li>如果在代客下单的时候选择的订单类型是对公转账，则支付的时候只有对公转账选项。</li>
+            <li>对公转账仅限单个商家进行对公转账。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>商品新建：检索手机号</h3>
+          <ul>
+            <li>在「商品」下点「新建」，打开「商品代课下单」。页面先只显示购买人手机号和「检索」。</li>
+            <li>手机号为空时点「检索」，提示「请输入购买人手机号」，页面不往下走。</li>
+            <li>输入任意非空手机号后点「检索」，进入下单信息页。手机号带到下一页，可再改。</li>
+            <li>点「重新检索」会保留当前手机号，并清空已选资质、商家、商品和优惠券。订单过期时间恢复为 24 小时，下单类型恢复为普通下单，重新从一组空订单开始。</li>
+            <li>点返回或关闭「商品代课下单」标签，回到商品订单列表，不提交订单。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>资质、过期时间和下单类型</h3>
+          <ul>
+            <li>「选择资质」不是必填，选项为汉滨道贤堂中医诊所、芷江普济堂中医综合诊所、酿溪镇柏树社区刘次鹏卫生室。当前有多个资质，进入页面时保持「请选择」，可以不选。如果以后只剩一个资质，会默认选中。</li>
+            <li>未选择资质时，不能选择「安徽孚明中药饮片有限公司」。如果已经选了这家，再把资质清空，这家商家和它的商品、优惠券会一起清掉。</li>
+            <li>「订单过期时间」默认 24 小时。点开下拉后，可选 12 小时、24 小时、48 小时、72 小时、96 小时、120 小时。当前项显示为蓝色加粗，选中后下拉关闭。提交后，订单截止时间按创建时间加上所选小时计算，待支付倒计时也按这个时长显示。</li>
+            <li>「下单类型」默认普通下单。点开下拉后，可选普通下单、对公转账。当前项显示为蓝色加粗，选中后下拉关闭。</li>
+            <li>对公转账提交后，商品订单的支付方式为对公转账。普通下单提交后，支付方式为微信支付。</li>
+            <li>选择对公转账后，只能保留一个订单，订单右侧不再显示「加一组」。如果当时已经有订单2或更多订单，会只留下订单1，后面的订单及其商家、商品、优惠券一并去掉。改回其他下单类型后，「加一组」重新出现。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>选择商家和商品</h3>
+          <ul>
+            <li>每组订单都要先选商家，再选商品。「选择商品」在未选商家时不可点。</li>
+            <li>商家下拉标题为「商家名称」，选项为宛中旗舰店、仲圣高科旗舰店、仲圣文创旗舰店、安徽孚明中药饮片有限公司。下拉宽度与选择框一致，文字左对齐。</li>
+            <li>选中宛中、高科或安徽孚明后，商品列表自动带出前 3 个饮片商品：车前草、龙骨、大黄。选中仲圣文创旗舰店后，自动带出该店全部 7 个文创商品。</li>
+            <li>更换商家会清空这一组原来的商品和优惠券，再按新商家重新带出商品。</li>
+            <li>点「选择商品」打开「添加商品」。可按商品名称搜索，每页 10 条。点「添加」后弹框不关闭，该行变成「已添加」。再次添加同一商品时，按弹框里的采购数量更新。</li>
+            <li>弹框里的采购数量最少为 1，可用加减按钮修改。文创商品不显示产地。宛中、高科也不显示产地。安徽孚明显示产地。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>商品列表、数量和金额</h3>
+          <ul>
+            <li>已选商品显示在当前订单下方。字段为序号、商品名称、商品缩略图、规格、价格、采购数量、操作。需要显示产地的商家，规格后面还有产地。</li>
+            <li>采购数量可直接改，也可用加减按钮，最少为 1。饮片单位是袋，文创单位是个。操作列的「删除」显示为红色。点「删除」去掉这一行，后面的序号重新排列。</li>
+            <li>一组商品超过 5 个时，列表左侧出现分页。序号跨页连续。5 个及以下不显示分页。</li>
+            <li>列表右下角依次显示种类和数量、总金额、运费、优惠券、满减优惠、会员优惠、实付金额。满减优惠有活动就显示，没活动就不显示。饮片显示「共N种，数量M」。文创显示「共N种  数量M」。</li>
+            <li>满减优惠有活动就显示，没活动就不显示。有活动时，这一行出现在优惠券下面。当前原型没有满减活动，金额区仍显示「满减优惠 ¥0」，不改变实付金额。</li>
+            <li>宛中旗舰店、仲圣高科旗舰店、仲圣文创旗舰店会在满减优惠和实付金额之间显示「会员优惠 ¥0」。安徽孚明中药饮片有限公司不显示会员优惠。会员优惠当前为 ¥0，不改变实付金额。</li>
+            <li>总金额按价格乘以采购数量计算。没有价格的商品按 0 计算。运费是根据每个商家设置的运费金额显示。当前原型里，宛中旗舰店运费 ¥12，仲圣高科旗舰店运费 ¥10，仲圣文创旗舰店运费 ¥8，安徽孚明中药饮片有限公司运费 ¥15。未选优惠券时，实付金额等于总金额加运费。选了优惠券后，实付金额等于总金额加运费再减去优惠券金额。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>选择优惠券</h3>
+          <ul>
+            <li>点蓝色「请选择优惠券」，打开「选择优惠券」。可用的券是红色，不可用的券是灰色，不能点。</li>
+            <li>当前可选：焕新回归5元无门槛、满10000减200、满3000减50、满5000减100、满2000减30。满20000减400、以及有效期内但未满 10000 的那张满10000减200，仍为灰色。</li>
+            <li>「焕新回归5元无门槛」可叠加。其余可选券不可叠加。选不可叠加券时，会替换掉当前已选的券。再点一次已选中的券，可以取消。</li>
+            <li>同一张券不能同时用在两个订单上。订单1已经用了的券，订单2里会变成不可选。</li>
+            <li>点「确定」后关闭弹框，按钮改成已选券名称，名称后面显示优惠金额，例如「焕新回归5元无门槛 -¥5」。实付金额同时减去这笔优惠。未选优惠券时，只显示「请选择优惠券」，不显示金额。</li>
+            <li>关掉弹框且不点确定，原来的选择和金额都不变。再打开后取消已选券并确定，券名和优惠金额都会去掉，实付金额恢复为总金额加运费。</li>
+            <li>改数量后如果这张券不再满足条件，会自动取消，优惠金额一起消失。更换商家也会清掉这一组已选优惠券和优惠金额。</li>
+          </ul>
+        </section>
+        <section>
+          <h3>加一组和提交</h3>
+          <ul>
+            <li>每组订单右侧都有红色「删除」。下单类型不是对公转账时，删除后面还有「加一组」。点「加一组」会在下方增加订单2、订单3。后一组不能选择和上一组相同的商家。</li>
+            <li>下单类型为对公转账时，不显示「加一组」，页面上只能有一个订单。改回其他下单类型后，「加一组」重新出现，可以继续加订单。</li>
+            <li>如果把上一组商家改成和下一组相同，下一组的商家、商品和优惠券会被清空。</li>
+            <li>删除某一组后，后面的订单重新编号。删到只剩最后一组时，会留下一组空的订单1。</li>
+            <li>只有一组订单时，不显示总合计。至少两组，并且订单2已经有商品时，提交按钮上方才显示全部订单的总金额、优惠明细和实付金额。</li>
+            <li>点「提交订单」时，任一组未选商家提示「请选择商家」；任一组没有商品提示「请选择商品」。这两种情况都不会生成订单。未选资质也可以提交。</li>
+            <li>校验通过后，每一组订单各生成一条商品待支付订单，写入商品待支付列表。订单金额是该组总金额，优惠金额是已选优惠券金额，应付金额是总金额加运费再扣券后的实付金额。购货单位名称写入所选资质，联系电话写入购买人手机号。截止时间按所选订单过期时间计算。</li>
+            <li>下单类型为对公转账时，新订单支付方式为对公转账；普通下单为微信支付。对公转账时只会生成当前这一个订单。</li>
+            <li>提交成功后提示「订单已提交」，当前页清空并回到输入购买人手机号这一步。返回列表后，新订单排在商品待支付列表前面，可继续支付页、详情或删除。</li>
+          </ul>
+        </section>
+        <p class="page-notes-footnote">说明按当前原型的实际操作编写。演示数据只用于页面展示。</p>
+      </div>
+    </aside>
+    <div class="proxy-mask" id="proxy-mask" hidden>
+      <div class="proxy-dialog" id="proxy-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+        <header class="dlg-head">
+          <div class="dlg-head-main">
+            <strong id="dialog-title">详情</strong>
+            <input class="control pick-search" id="pick-search" autocomplete="off" aria-label="商品名称" />
+          </div>
+          <button type="button" class="dlg-x" id="dialog-close" aria-label="关闭">×</button>
+        </header>
+        <div class="dlg-body" id="dialog-body"></div>
+        <footer class="dlg-foot" id="dialog-foot"></footer>
+      </div>
+    </div>
+    <div class="toast" id="proxy-toast" hidden></div>
+    <script src="./proxy-order.js?v=92"></script>
+  </body>
+</html>
